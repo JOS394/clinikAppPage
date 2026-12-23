@@ -6,7 +6,7 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
-	<title>ClinikApp — Gestión médica para tu consultorio</title>
+	<title>ClinikApp — Software médico para tu consultorio en El Salvador</title>
 </svelte:head>
 
 {@render children()}

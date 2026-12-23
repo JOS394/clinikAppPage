@@ -1,14 +1,79 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-SV">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
-		<meta name="description" content="ClinikApp - Sistema de gestión médica para consultorios en El Salvador. Centraliza expedientes, recetas, citas y más en una sola plataforma." />
+		<meta
+			name="description"
+			content="Software médico para consultorios en El Salvador. Expedientes clínicos digitales, notas SOAP, signos vitales, recetas en PDF/WhatsApp, citas y lista de espera desde $9.99/mes."
+		/>
+		<meta name="robots" content="index, follow" />
 		<meta name="theme-color" content="#0d9488" />
+		<link rel="canonical" href="https://clinikapp.app/" />
+		<link rel="apple-touch-icon" href="/clinikapp-icon.png" />
+
+		<!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="es_SV" />
+		<meta property="og:site_name" content="ClinikApp" />
+		<meta property="og:url" content="https://clinikapp.app/" />
+		<meta property="og:title" content="ClinikApp — Software médico para tu consultorio en El Salvador" />
+		<meta
+			property="og:description"
+			content="Centraliza expedientes, recetas personalizables, citas, triaje y reportes en un solo lugar. Prueba gratis 14 días sin tarjeta."
+		/>
+		<meta property="og:image" content="https://clinikapp.app/clinikapp-icon.png" />
+
+		<!-- Twitter / X -->
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content="ClinikApp — Software médico para tu consultorio en El Salvador" />
+		<meta
+			name="twitter:description"
+			content="Expedientes digitales, recetas en PDF/WhatsApp, citas y lista de espera desde $9.99/mes. 14 días gratis."
+		/>
+		<meta name="twitter:image" content="https://clinikapp.app/clinikapp-icon.png" />
+
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "SoftwareApplication",
+				"name": "ClinikApp",
+				"url": "https://clinikapp.app/",
+				"applicationCategory": "BusinessApplication",
+				"applicationSubCategory": "Medical Software",
+				"operatingSystem": "Web",
+				"inLanguage": "es-SV",
+				"description": "Sistema de gestión médica para consultorios en El Salvador: expedientes clínicos, notas SOAP, signos vitales, recetas personalizables, citas y lista de espera.",
+				"offers": [
+					{
+						"@type": "Offer",
+						"name": "Prueba gratis (14 días)",
+						"price": "0",
+						"priceCurrency": "USD"
+					},
+					{
+						"@type": "Offer",
+						"name": "Individual",
+						"price": "9.99",
+						"priceCurrency": "USD"
+					},
+					{
+						"@type": "Offer",
+						"name": "Doctor Pro",
+						"price": "14.99",
+						"priceCurrency": "USD"
+					}
+				]
+			}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
