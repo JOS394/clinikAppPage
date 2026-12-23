@@ -5,7 +5,16 @@
 	let count = $state(0);
 	let countEl = $state<HTMLElement | null>(null);
 	let activeTab = $state('expediente');
+	let activeConsultaTab = $state<'consulta' | 'soap' | 'vitales' | 'archivos'>('consulta');
+	let activeRxTemplate = $state<'moderna' | 'clasica' | 'minimalista'>('moderna');
 	let billingPeriod = $state<'mensual' | 'anual'>('mensual');
+
+	const mockUrls: Record<string, string> = {
+		expediente: 'panel.clinikapp.app/consultas/atender',
+		agenda: 'panel.clinikapp.app/citas',
+		recetas: 'panel.clinikapp.app/recetas',
+		lista: 'panel.clinikapp.app/lista-espera'
+	};
 
 	function onScroll() {
 		scrolled = window.scrollY > 20;
@@ -448,227 +457,277 @@
 					<span class="dot yellow"></span>
 					<span class="dot green"></span>
 				</div>
-				<div class="mockup-address">panel.clinikapp.app/consultas</div>
+				<div class="mockup-address">{mockUrls[activeTab] ?? 'panel.clinikapp.app'}</div>
 			</div>
 			
 			<div class="mockup-content">
 				{#if activeTab === 'expediente'}
-					<!-- EXPEDIENTE MOCKUP -->
+					<!-- EXPEDIENTE / SALA DE CONSULTA MOCKUP (espejo de ConsultaSala + ExpedienteResumen) -->
 					<div class="mock-expediente">
 						<div class="mock-sidebar">
 							<div class="patient-avatar-box">
 								<div class="patient-avatar">AM</div>
 								<div class="patient-info">
 									<span class="p-name">Alejandro Mendoza</span>
-									<span class="p-meta">34 años • Masculino</span>
+									<span class="p-meta">Edad: 34 años · Sexo: M</span>
 								</div>
 							</div>
-							<div class="mock-patient-details">
-								<div class="detail-item"><strong>Expediente:</strong> #CK-0941</div>
-								<div class="detail-item"><strong>DUI:</strong> 05128394-1</div>
-								<div class="detail-item"><strong>Alergias:</strong> Penicilina</div>
-								<div class="detail-item"><strong>Teléfono:</strong> 7712-3456</div>
+							<div class="mock-patient-chips">
+								<span class="p-chip"><strong>Peso:</strong> 78.4 kg</span>
+								<span class="p-chip"><strong>Altura:</strong> 1.75 m</span>
+							</div>
+							<div class="mock-alergias-box">
+								<strong>Alergias:</strong> Penicilina
+							</div>
+							<div class="mock-antecedentes-box">
+								<div class="mock-section-head">
+									<span>Antecedentes</span>
+									<span class="blood-badge">O+</span>
+								</div>
+								<div class="mock-chip-row">
+									<span class="ant-chip">Hipertensión</span>
+								</div>
+								<p class="ant-med"><strong>Medicación:</strong> Losartán 50 mg c/24h</p>
 							</div>
 							<div class="mock-vital-signs">
-								<h4>Signos Vitales</h4>
+								<h4>Últimos signos vitales</h4>
 								<div class="vital-grid">
 									<div class="vital-card">
-										<span class="vital-title">Presión Art.</span>
+										<span class="vital-title">PA</span>
 										<span class="vital-val">120/80</span>
 										<span class="vital-unit">mmHg</span>
 									</div>
 									<div class="vital-card">
-										<span class="vital-title">Temperatura</span>
-										<span class="vital-val">36.5</span>
-										<span class="vital-unit">°C</span>
-									</div>
-									<div class="vital-card">
-										<span class="vital-title">Frec. Card.</span>
+										<span class="vital-title">FC</span>
 										<span class="vital-val">72</span>
 										<span class="vital-unit">lpm</span>
 									</div>
 									<div class="vital-card">
-										<span class="vital-title">Peso</span>
-										<span class="vital-val">78.4</span>
-										<span class="vital-unit">kg</span>
+										<span class="vital-title">Temp.</span>
+										<span class="vital-val">36.5</span>
+										<span class="vital-unit">°C</span>
+									</div>
+									<div class="vital-card vital-card--imc">
+										<span class="vital-title">IMC</span>
+										<span class="vital-val">25.6</span>
+										<span class="vital-unit">Sobrepeso</span>
 									</div>
 								</div>
+							</div>
+							<div class="mock-hist-mini">
+								<h4>Últimas consultas</h4>
+								<div class="mini-row"><span>18/06/2026</span><span class="mini-rel">hace 2 semanas</span></div>
+								<p class="mini-desc">Control de presión arterial</p>
+								<span class="mini-link">Ver historial completo →</span>
 							</div>
 						</div>
 						<div class="mock-main">
 							<div class="mock-main-header">
-								<h3>Nueva Consulta Médica</h3>
-								<span class="badge badge-success">En Curso</span>
+								<div class="mock-sala-tabs" role="tablist">
+									<button type="button" class="sala-tab" class:active={activeConsultaTab === 'consulta'} onclick={() => (activeConsultaTab = 'consulta')}>Consulta</button>
+									<button type="button" class="sala-tab" class:active={activeConsultaTab === 'soap'} onclick={() => (activeConsultaTab = 'soap')}>SOAP</button>
+									<button type="button" class="sala-tab" class:active={activeConsultaTab === 'vitales'} onclick={() => (activeConsultaTab = 'vitales')}>Signos vitales</button>
+									<button type="button" class="sala-tab" class:active={activeConsultaTab === 'archivos'} onclick={() => (activeConsultaTab = 'archivos')}>Archivos</button>
+								</div>
+								<span class="badge badge-success">En curso · 08:14</span>
 							</div>
-							<div class="vitals-strip">
-								<div class="vs-item">
-									<span class="vs-label">Presión</span>
-									<span class="vs-value">120/80</span>
-								</div>
-								<div class="vs-item">
-									<span class="vs-label">Temp.</span>
-									<span class="vs-value">36.5 °C</span>
-								</div>
-								<div class="vs-item">
-									<span class="vs-label">FC</span>
-									<span class="vs-value">72 lpm</span>
-								</div>
-								<div class="vs-item">
-									<span class="vs-label">Peso</span>
-									<span class="vs-value">78.4 kg</span>
-								</div>
-								<div class="vs-item">
-									<span class="vs-label">IMC</span>
-									<span class="vs-value">25.6 · Calc.</span>
-								</div>
-							</div>
-							<div class="mock-soap-fields">
-								<div class="soap-field">
-									<label>Subjetivo (Motivo de consulta)</label>
-									<div class="soap-editor soap-editor--compact">Paciente masculino consulta por dolor abdominal de 24 horas de evolución, de tipo cólico en fosa ilíaca derecha, acompañado de náuseas leves.</div>
-								</div>
-								<div class="soap-field">
-									<label>Objetivo (Notas / Exploración física)</label>
-									<div class="soap-editor soap-editor--tall">Abdomen blando, depresible, doloroso a la palpación en fosa ilíaca derecha. Signo de McBurney positivo. Ruidos hidroaéreos normales.</div>
-								</div>
-								<div class="soap-field">
-									<label>Diagnóstico</label>
-									<div class="diagnostico-selector">
-										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-										<span class="badge badge-cie">Sospecha de apendicitis aguda</span>
-										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+
+							{#if activeConsultaTab === 'consulta'}
+								<div class="mock-soap-fields">
+									<div class="soap-field">
+										<span class="soap-label">Motivo de consulta</span>
+										<div class="soap-editor soap-editor--compact">Control de presión arterial y dolor lumbar leve de 3 días.</div>
+									</div>
+									<div class="soap-field">
+										<span class="soap-label">Notas / Exploración</span>
+										<div class="soap-editor soap-editor--tall">Paciente consciente, orientado, hidratado. Cardiopulmonar normal sin soplos. Dolor leve paravertebral lumbar sin irradiación.</div>
+									</div>
+									<div class="soap-field">
+										<span class="soap-label">Diagnóstico</span>
+										<div class="soap-editor soap-editor--compact">Hipertensión arterial controlada · Lumbalgia mecánica</div>
+									</div>
+									<div class="soap-field">
+										<div class="soap-label-row">
+											<span class="soap-label">Próxima cita</span>
+											<span class="cal-check">☑ Usar calendario</span>
+										</div>
+										<div class="next-appt-input">
+											<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+											<span>02/08/2026</span>
+										</div>
 									</div>
 								</div>
-								<div class="soap-field">
-									<label>Plan / Tratamiento</label>
-									<div class="soap-editor soap-editor--compact">Ciprofloxacina 500 mg VO c/12h x 7 días. Paracetamol 500 mg VO c/6h PRN dolor/fiebre. Reposo y dieta blanda. Control en 48 horas.</div>
-								</div>
-								<div class="soap-field">
-									<label>Próxima cita</label>
-									<div class="next-appt-input">
-										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-										<span>04/07/2026 — Control postoperatorio</span>
+							{:else if activeConsultaTab === 'soap'}
+								<div class="mock-soap-grid">
+									<div class="soap-field">
+										<span class="soap-label">Subjetivo (S)</span>
+										<div class="soap-editor soap-editor--compact">Refiere buena adherencia a Losartán; lumbalgia tras cargar peso.</div>
+									</div>
+									<div class="soap-field">
+										<span class="soap-label">Objetivo (O)</span>
+										<div class="soap-editor soap-editor--compact">PA 120/80 mmHg, FC 72 lpm, IMC 25.6. Lasègue negativo bilateral.</div>
+									</div>
+									<div class="soap-field">
+										<span class="soap-label">Evaluación / Diagnóstico (A)</span>
+										<div class="soap-editor soap-editor--compact">Hipertensión arterial controlada · Lumbalgia mecánica</div>
+									</div>
+									<div class="soap-field">
+										<span class="soap-label">Plan (P)</span>
+										<div class="soap-editor soap-editor--compact">Continuar Losartán 50 mg/día, analgesia PRN y control en 1 mes.</div>
 									</div>
 								</div>
-							</div>
+							{:else if activeConsultaTab === 'vitales'}
+								<div class="mock-vitales-form">
+									<div class="vital-input-card"><span>Presión arterial (mmHg)</span><strong>120/80</strong></div>
+									<div class="vital-input-card"><span>Frecuencia cardíaca (lpm)</span><strong>72</strong></div>
+									<div class="vital-input-card"><span>Temperatura (°C)</span><strong>36.5</strong></div>
+									<div class="vital-input-card"><span>Saturación O₂ (%)</span><strong>98</strong></div>
+									<div class="vital-input-card"><span>Peso (kg)</span><strong>78.4</strong></div>
+									<div class="vital-input-card"><span>Talla / Altura (cm)</span><strong>175</strong></div>
+									<div class="imc-live-pill">IMC <strong>25.6</strong> · Sobrepeso</div>
+								</div>
+							{:else}
+								<div class="mock-archivos-list">
+									<div class="archivo-card">
+										<span class="archivo-badge pdf">PDF</span>
+										<div><strong>Perfil_lipidico_jun2026.pdf</strong><small>245 KB · Esta consulta</small></div>
+									</div>
+									<div class="archivo-card">
+										<span class="archivo-badge img">IMG</span>
+										<div><strong>Electrocardiograma_control.webp</strong><small>180 KB · 18/06/2026</small></div>
+									</div>
+								</div>
+							{/if}
+
 							<div class="mock-actions">
-								<button class="btn btn-outline btn-sm">Guardar Borrador</button>
-								<button class="btn btn-primary btn-sm btn-strong">Finalizar Consulta</button>
+								<button type="button" class="btn btn-outline btn-sm">Generar receta</button>
+								<button type="button" class="btn btn-primary btn-sm btn-strong">Finalizar consulta</button>
 							</div>
 						</div>
 					</div>
 				{:else if activeTab === 'agenda'}
-					<!-- AGENDA MOCKUP -->
+					<!-- AGENDA MOCKUP (espejo de Citas.jsx) -->
 					<div class="mock-agenda">
 						<div class="agenda-header">
 							<div class="agenda-nav-buttons">
-								<button class="agenda-btn">&lt;</button>
+								<button type="button" class="agenda-btn">&lt;</button>
+								<button type="button" class="agenda-btn agenda-btn-today">Hoy</button>
 								<h4>Julio 2026</h4>
-								<button class="agenda-btn">&gt;</button>
+								<button type="button" class="agenda-btn">&gt;</button>
+							</div>
+							<div class="agenda-legend-row">
+								<span class="leg-dot"><i style="background:#0284c7"></i>Programada</span>
+								<span class="leg-dot"><i style="background:#0d9488"></i>Confirmada</span>
+								<span class="leg-dot"><i style="background:#16a34a"></i>Completada</span>
 							</div>
 							<div class="agenda-views">
-								<button class="agenda-view-btn">Mes</button>
-								<button class="agenda-view-btn active">Semana</button>
-								<button class="agenda-view-btn">Día</button>
+								<button type="button" class="agenda-view-btn">Mes</button>
+								<button type="button" class="agenda-view-btn active">Semana</button>
+								<button type="button" class="agenda-view-btn">Día</button>
 							</div>
+						</div>
+						<div class="agenda-booking-bar">
+							<span>🔗 Enlace público de citas:</span>
+							<code>panel.clinikapp.app/agendar/clinica-central</code>
 						</div>
 						<div class="calendar-grid">
 							<div class="calendar-grid-inner">
 								<div class="calendar-header-cells">
-								<div class="time-col-header"></div>
-								<div class="day-col-header">Lun 01</div>
-								<div class="day-col-header active">Mar 02 (Hoy)</div>
-								<div class="day-col-header">Mié 03</div>
-								<div class="day-col-header">Jue 04</div>
-								<div class="day-col-header">Vie 05</div>
-							</div>
-							<div class="calendar-body">
-								<div class="calendar-row">
-									<div class="time-cell">08:00 AM</div>
-									<div class="calendar-cell"></div>
-									<div class="calendar-cell">
-										<div class="appointment app-completed" style="top:5px;height:50px">
-											<span class="app-time">08:00 - 08:45 AM</span>
-											<span class="app-pat">Roberto Gómez</span>
-										</div>
-									</div>
-									<div class="calendar-cell"></div>
-									<div class="calendar-cell">
-										<div class="appointment app-completed" style="top:5px;height:50px">
-											<span class="app-time">08:00 - 08:30 AM</span>
-											<span class="app-pat">María Torres</span>
-										</div>
-									</div>
-									<div class="calendar-cell"></div>
+									<div class="time-col-header"></div>
+									<div class="day-col-header">Lun 01</div>
+									<div class="day-col-header active">Mar 02 (Hoy)</div>
+									<div class="day-col-header">Mié 03</div>
+									<div class="day-col-header">Jue 04</div>
+									<div class="day-col-header">Vie 05</div>
 								</div>
-								<div class="calendar-row">
-									<div class="time-cell">09:00 AM</div>
-									<div class="calendar-cell">
-										<div class="appointment app-confirmed" style="top:10px;height:70px">
-											<span class="app-time">09:15 - 10:00 AM</span>
-											<span class="app-pat">Elena Rivas</span>
+								<div class="calendar-body">
+									<div class="calendar-row">
+										<div class="time-cell">08:00 AM</div>
+										<div class="calendar-cell"></div>
+										<div class="calendar-cell">
+											<div class="appointment app-completed" style="top:5px;height:50px">
+												<span class="app-time">08:00 - 08:45 AM</span>
+												<span class="app-pat">Roberto Gómez</span>
+											</div>
+										</div>
+										<div class="calendar-cell"></div>
+										<div class="calendar-cell">
+											<div class="appointment app-completed" style="top:5px;height:50px">
+												<span class="app-time">08:00 - 08:30 AM</span>
+												<span class="app-pat">María Torres</span>
+											</div>
+										</div>
+										<div class="calendar-cell"></div>
+									</div>
+									<div class="calendar-row">
+										<div class="time-cell">09:00 AM</div>
+										<div class="calendar-cell">
+											<div class="appointment app-confirmed" style="top:10px;height:70px">
+												<span class="app-time">09:15 - 10:00 AM</span>
+												<span class="app-pat">Elena Rivas</span>
+											</div>
+										</div>
+										<div class="calendar-cell">
+											<div class="appointment app-active" style="top:0px;height:60px">
+												<span class="app-time">09:00 - 09:45 AM</span>
+												<span class="app-pat">Alejandro Mendoza</span>
+												<span class="app-status-badge">Confirmada</span>
+											</div>
+										</div>
+										<div class="calendar-cell"></div>
+										<div class="calendar-cell"></div>
+										<div class="calendar-cell">
+											<div class="appointment app-confirmed" style="top:5px;height:55px">
+												<span class="app-time">09:00 - 09:45 AM</span>
+												<span class="app-pat">Luis Guardado</span>
+											</div>
 										</div>
 									</div>
-									<div class="calendar-cell">
-										<div class="appointment app-active" style="top:0px;height:60px">
-											<span class="app-time">09:00 - 09:45 AM</span>
-											<span class="app-pat">Alejandro Mendoza</span>
-											<span class="app-status-badge">En consulta</span>
+									<div class="calendar-row">
+										<div class="time-cell">10:00 AM</div>
+										<div class="calendar-cell"></div>
+										<div class="calendar-cell">
+											<div class="appointment app-pending" style="top:15px;height:50px">
+												<span class="app-time">10:15 - 11:00 AM</span>
+												<span class="app-pat">Patricia Araujo</span>
+											</div>
 										</div>
-									</div>
-									<div class="calendar-cell"></div>
-									<div class="calendar-cell"></div>
-									<div class="calendar-cell">
-										<div class="appointment app-confirmed" style="top:5px;height:55px">
-											<span class="app-time">09:00 - 09:45 AM</span>
-											<span class="app-pat">Luis Guardado</span>
+										<div class="calendar-cell">
+											<div class="appointment app-confirmed" style="top:5px;height:55px">
+												<span class="app-time">10:00 - 10:45 AM</span>
+												<span class="app-pat">Carlos Martínez</span>
+											</div>
 										</div>
+										<div class="calendar-cell"></div>
+										<div class="calendar-cell"></div>
 									</div>
-								</div>
-								<div class="calendar-row">
-									<div class="time-cell">10:00 AM</div>
-									<div class="calendar-cell"></div>
-									<div class="calendar-cell">
-										<div class="appointment app-pending" style="top:15px;height:50px">
-											<span class="app-time">10:15 - 11:00 AM</span>
-											<span class="app-pat">Patricia Araujo</span>
-										</div>
-									</div>
-									<div class="calendar-cell">
-										<div class="appointment app-confirmed" style="top:5px;height:55px">
-											<span class="app-time">10:00 - 10:45 AM</span>
-											<span class="app-pat">Carlos Martínez</span>
-										</div>
-									</div>
-									<div class="calendar-cell"></div>
-									<div class="calendar-cell"></div>
-								</div>
-								<div class="calendar-row">
-									<div class="time-cell">11:00 AM</div>
-									<div class="calendar-cell"></div>
-									<div class="calendar-cell"></div>
-									<div class="calendar-cell"></div>
-									<div class="calendar-cell"></div>
-									<div class="calendar-cell"></div>
 								</div>
 							</div>
 						</div>
 					</div>
-				</div>
 				{:else if activeTab === 'recetas'}
-					<!-- RECETAS MOCKUP -->
+					<!-- RECETAS MOCKUP (espejo de RecetaDocument v3) -->
 					<div class="mock-recetas">
+						<div class="rx-template-bar">
+							<span class="rx-tpl-label">Plantilla:</span>
+							<button type="button" class="rx-tpl-pill" class:active={activeRxTemplate === 'moderna'} onclick={() => (activeRxTemplate = 'moderna')}>Moderna</button>
+							<button type="button" class="rx-tpl-pill" class:active={activeRxTemplate === 'clasica'} onclick={() => (activeRxTemplate = 'clasica')}>Clásica</button>
+							<button type="button" class="rx-tpl-pill" class:active={activeRxTemplate === 'minimalista'} onclick={() => (activeRxTemplate = 'minimalista')}>Minimalista</button>
+							<span class="rx-tpl-more">+3 más (Clínica · Ejecutiva · Preimpresa)</span>
+						</div>
 						<div class="receta-preview-container">
-							<div class="receta-paper">
-								<div class="receta-header">
+							<div class="receta-paper rx-tpl-{activeRxTemplate}">
+								<div class="receta-header rx-hd-{activeRxTemplate}">
 									<div class="clinic-logo-area">
-										<svg width="24" height="24" viewBox="0 0 28 28" fill="none">
-											<rect width="28" height="28" rx="6" fill="#0d9488" />
-											<path d="M14 7v14M7 14h14" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
-										</svg>
+										<div class="rx-logo-tile">
+											<svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+												<rect width="28" height="28" rx="6" fill="#0d9488" />
+												<path d="M14 7v14M7 14h14" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+											</svg>
+										</div>
 										<div>
-											<h4>ClinikApp General</h4>
-											<span>Dra. Sofía Meléndez - JVPM 14592</span>
+											<h4>Clínica Central</h4>
+											<span>Dra. Sofía Meléndez · Medicina General · JVPM 14592</span>
 										</div>
 									</div>
 									<div class="clinic-contact-area">
@@ -676,51 +735,56 @@
 										<span>Tel: 2244-5566</span>
 									</div>
 								</div>
-								<hr class="receta-divider" />
-								<div class="receta-meta">
+								<div class="receta-meta rx-meta-{activeRxTemplate}">
 									<div class="meta-row">
 										<span><strong>Paciente:</strong> Alejandro Mendoza</span>
 										<span><strong>Fecha:</strong> 02/07/2026</span>
 									</div>
 									<div class="meta-row">
-										<span><strong>Edad:</strong> 34 años</span>
-										<span><strong>Diagnóstico:</strong> Apendicitis aguda</span>
+										<span><strong>Edad:</strong> 34 años · <strong>Peso:</strong> 78.4 kg</span>
+										<span><strong>Diagnóstico:</strong> HTA controlada</span>
 									</div>
 								</div>
-								<hr class="receta-divider" />
 								<div class="receta-body">
 									<div class="rx-symbol">Rx</div>
-									<ol class="medications-list">
+									<ol class="medications-list rx-meds-{activeRxTemplate}">
 										<li>
-											<strong>Ciprofloxacina 500 mg</strong>
-											<p>Tomar 1 tableta vía oral cada 12 horas por 7 días.</p>
+											<strong>Losartán 50 mg</strong>
+											<p>1 tableta VO cada 24 horas · 30 días</p>
 										</li>
 										<li>
 											<strong>Paracetamol 500 mg</strong>
-											<p>Tomar 1 tableta vía oral cada 6 horas en caso de dolor o fiebre.</p>
+											<p>1 tableta VO cada 6 horas PRN dolor · 5 días</p>
 										</li>
 									</ol>
 								</div>
-								<div class="receta-footer">
+								<div class="receta-footer rx-footer-dual">
+									<div class="signature-line">
+										<span class="sig-script">Sofía Meléndez</span>
+										<span class="sig-label">Firma médica</span>
+									</div>
 									<div class="signature-line">
 										<div class="stamp-simulated">
 											<span>DRA. SOFÍA MELÉNDEZ</span>
 											<span>JVPM 14592</span>
-											<span>ClinikApp</span>
+											<span>Clínica Central</span>
 										</div>
-										<span class="sig-label">Firma y Sello Médico</span>
+										<span class="sig-label">Sello</span>
 									</div>
 								</div>
 							</div>
 							<div class="receta-actions-pane">
-								<h4>Opciones de Receta</h4>
-								<p>Puedes enviar la receta directamente al paciente de forma digital.</p>
+								<h4>Diseño modular</h4>
+								<p>Elige entre 6 plantillas, reordena bloques y ajusta el papel antes de imprimir o compartir.</p>
+								<div class="rx-spec-chips">
+									<span>Carta</span><span>Media Carta</span><span>A4</span><span>A5</span><span>2 por hoja</span>
+								</div>
 								<div class="action-buttons-group">
-									<button class="btn btn-outline" style="justify-content:center">
+									<button type="button" class="btn btn-outline" style="justify-content:center">
 										<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-										Imprimir Receta
+										Imprimir / PDF
 									</button>
-									<a href="https://wa.me/50377310932?text=Aquí%20está%20tu%20receta%20médica" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="justify-content:center;background:#25d366;border-color:#25d366">
+									<a href="https://wa.me/50377310932?text=Hola,%20me%20interesa%20ver%20una%20receta%20de%20ejemplo%20de%20ClinikApp" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="justify-content:center;background:#25d366;border-color:#25d366">
 										<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 											<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
 										</svg>
@@ -731,86 +795,82 @@
 						</div>
 					</div>
 				{:else if activeTab === 'lista'}
-					<!-- LISTA DE ESPERA MOCKUP -->
+					<!-- LISTA DE ESPERA MOCKUP (espejo de ListaEspera.jsx) -->
 					<div class="mock-lista">
 						<div class="lista-header">
-							<h3>Cola de Pacientes Activos</h3>
-							<button class="btn btn-primary btn-sm">+ Registrar Paciente</button>
+							<h3>Lista de Espera — Hoy</h3>
+							<button type="button" class="btn btn-primary btn-sm">+ Agregar a la lista</button>
 						</div>
 						<div class="lista-stats">
-							<div class="l-stat">
-								<span class="l-stat-val">3</span>
-								<span class="l-stat-lbl">En espera</span>
-							</div>
-							<div class="l-stat">
-								<span class="l-stat-val">12 min</span>
-								<span class="l-stat-lbl">T. de espera prom.</span>
-							</div>
 							<div class="l-stat">
 								<span class="l-stat-val">1</span>
 								<span class="l-stat-lbl">En consulta</span>
 							</div>
+							<div class="l-stat">
+								<span class="l-stat-val">2</span>
+								<span class="l-stat-lbl">En espera</span>
+							</div>
+							<div class="l-stat">
+								<span class="l-stat-val">4</span>
+								<span class="l-stat-lbl">Atendidos</span>
+							</div>
 						</div>
-						<div class="lista-table-wrapper">
-							<table class="lista-table">
-								<thead>
-									<tr>
-										<th>Paciente</th>
-										<th>Hora llegada</th>
-										<th>Tiempo Espera</th>
-										<th>Urgencia</th>
-										<th>Estado</th>
-										<th>Acción</th>
-									</tr>
-								</thead>
-								<tbody>
-									<tr class="row-consulting">
-										<td>
-											<div class="t-pat-info">
-												<span class="t-name">Alejandro Mendoza</span>
-												<span class="t-meta">PA 120/80 · 36.5 °C</span>
-											</div>
-										</td>
-										<td>08:52 AM</td>
-										<td>8 min</td>
-										<td><span class="badge badge-danger">Urgente</span></td>
-										<td><span class="badge badge-active-status">En Consulta</span></td>
-										<td>
-											<button class="table-action-btn complete-btn">Terminar</button>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<div class="t-pat-info">
-												<span class="t-name">Mariana Rodríguez</span>
-												<span class="t-meta">Control prenatal</span>
-											</div>
-										</td>
-										<td>09:05 AM</td>
-										<td>10 min</td>
-										<td><span class="badge badge-info">Normal</span></td>
-										<td><span class="badge badge-waiting">Espera</span></td>
-										<td>
-											<button class="table-action-btn call-btn">Llamar</button>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<div class="t-pat-info">
-												<span class="t-name">Juan Carlos Pérez</span>
-												<span class="t-meta">Chequeo General</span>
-											</div>
-										</td>
-										<td>09:12 AM</td>
-										<td>3 min</td>
-										<td><span class="badge badge-info">Normal</span></td>
-										<td><span class="badge badge-waiting">Espera</span></td>
-										<td>
-											<button class="table-action-btn call-btn">Llamar</button>
-										</td>
-									</tr>
-								</tbody>
-							</table>
+
+						<div class="lista-group">
+							<div class="lista-group-title"><span class="group-dot dot-live"></span> En consulta</div>
+							<div class="queue-card queue-card--live">
+								<div class="queue-main">
+									<div>
+										<strong>Alejandro Mendoza</strong>
+										<span class="q-sub">34 años · Control de presión · Consulta general · $25.00</span>
+										<div class="q-tags">
+											<span class="q-vitals">PA 120/80 · 36.5 °C</span>
+											<span class="badge badge-info">Pagado · Efectivo</span>
+										</div>
+									</div>
+								</div>
+								<div class="queue-actions">
+									<button type="button" class="table-action-btn vital-btn">Signos vitales</button>
+									<button type="button" class="table-action-btn complete-btn">Terminar</button>
+								</div>
+							</div>
+						</div>
+
+						<div class="lista-group">
+							<div class="lista-group-title"><span class="group-dot dot-wait"></span> En espera</div>
+							<div class="queue-card">
+								<div class="queue-main">
+									<span class="drag-grip" aria-hidden="true">⋮⋮</span>
+									<div>
+										<strong>Mariana Rodríguez</strong>
+										<span class="q-sub">28 años · Fiebre de 2 días · Primera vez · $30.00</span>
+										<div class="q-tags">
+											<span class="badge badge-danger">Urgente</span>
+											<span class="q-vitals">38.2 °C · FC 96</span>
+										</div>
+									</div>
+								</div>
+								<div class="queue-actions">
+									<button type="button" class="table-action-btn vital-btn">Signos vitales</button>
+									<button type="button" class="table-action-btn call-btn">Llamar</button>
+								</div>
+							</div>
+							<div class="queue-card">
+								<div class="queue-main">
+									<span class="drag-grip" aria-hidden="true">⋮⋮</span>
+									<div>
+										<strong>Juan Carlos Pérez</strong>
+										<span class="q-sub">41 años · Chequeo general · Consulta control · $20.00</span>
+										<div class="q-tags">
+											<span class="badge badge-waiting">Control</span>
+										</div>
+									</div>
+								</div>
+								<div class="queue-actions">
+									<button type="button" class="table-action-btn vital-btn">Signos vitales</button>
+									<button type="button" class="table-action-btn call-btn">Llamar</button>
+								</div>
+							</div>
 						</div>
 					</div>
 				{/if}
@@ -1976,50 +2036,6 @@
 		border-bottom: 1px solid #f1f5f9;
 		padding-bottom: 0.75rem;
 	}
-	.mock-main-header h3 {
-		font-size: 1.15rem;
-		color: #0f172a;
-		font-weight: 700;
-	}
-	.vitals-strip {
-		display: flex;
-		gap: 0.75rem;
-		background: #f8fafc;
-		border: 1px solid #e2e8f0;
-		border-radius: 8px;
-		padding: 0.6rem 1rem;
-	}
-	.vs-item {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.1rem;
-		flex: 1;
-		padding: 0.25rem 0;
-		position: relative;
-	}
-	.vs-item + .vs-item::before {
-		content: '';
-		position: absolute;
-		left: -0.375rem;
-		top: 50%;
-		transform: translateY(-50%);
-		height: 24px;
-		width: 1px;
-		background: #e2e8f0;
-	}
-	.vs-label {
-		font-size: 0.65rem;
-		color: #64748b;
-		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
-	}
-	.vs-value {
-		font-size: 0.9rem;
-		font-weight: 700;
-		color: #0f172a;
-	}
 	.mock-soap-fields {
 		display: flex;
 		flex-direction: column;
@@ -2030,11 +2046,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.4rem;
-	}
-	.soap-field label {
-		font-size: 0.8rem;
-		font-weight: 600;
-		color: #475569;
 	}
 	.soap-editor {
 		border: 1px solid #cbd5e1;
@@ -2054,36 +2065,6 @@
 		min-height: 90px;
 		resize: vertical;
 		overflow: auto;
-	}
-	.diagnostico-selector {
-		border: 1px solid #cbd5e1;
-		border-radius: 8px;
-		padding: 0.5rem 0.75rem;
-		background: #fafbfc;
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-		cursor: pointer;
-		transition: border-color 0.2s;
-	}
-	.diagnostico-selector:hover {
-		border-color: #0d9488;
-	}
-	.diagnostico-selector svg:first-child {
-		flex-shrink: 0;
-	}
-	.diagnostico-selector svg:last-child {
-		flex-shrink: 0;
-		margin-left: auto;
-	}
-	.badge-cie {
-		background: #f1f5f9;
-		color: #1e293b;
-		border: 1px solid #e2e8f0;
-		font-size: 0.8rem;
-		padding: 0.2rem 0.5rem;
-		border-radius: 4px;
-		font-weight: 500;
 	}
 	.next-appt-input {
 		border: 1px solid #cbd5e1;
@@ -2367,11 +2348,6 @@
 		font-size: 0.75rem;
 		color: #64748b;
 	}
-	.receta-divider {
-		border: 0;
-		border-top: 1px solid #e2e8f0;
-		margin: 1.25rem 0;
-	}
 	.receta-meta {
 		display: flex;
 		flex-direction: column;
@@ -2526,53 +2502,6 @@
 		color: #64748b;
 		font-weight: 500;
 	}
-	.lista-table-wrapper {
-		border: 1px solid #e2e8f0;
-		border-radius: 8px;
-		overflow-x: auto;
-		-webkit-overflow-scrolling: touch;
-	}
-	.lista-table {
-		width: 100%;
-		border-collapse: collapse;
-		text-align: left;
-		font-size: 0.85rem;
-		min-width: 600px;
-	}
-	.lista-table th {
-		background: #f8fafc;
-		padding: 0.75rem 1rem;
-		font-weight: 700;
-		color: #475569;
-		border-bottom: 1px solid #e2e8f0;
-	}
-	.lista-table td {
-		padding: 0.75rem 1rem;
-		border-bottom: 1px solid #f1f5f9;
-		color: #334155;
-	}
-	.lista-table tr:last-child td {
-		border-bottom: none;
-	}
-	.row-consulting {
-		background: #f0fdfa;
-	}
-	.t-pat-info {
-		display: flex;
-		flex-direction: column;
-	}
-	.t-name {
-		font-weight: 700;
-		color: #0f172a;
-	}
-	.t-meta {
-		font-size: 0.75rem;
-		color: #64748b;
-	}
-	.badge-active-status {
-		background: #ccfbf1;
-		color: #0d9488;
-	}
 	.badge-waiting {
 		background: #f1f5f9;
 		color: #475569;
@@ -2606,6 +2535,477 @@
 		border-color: #0f766e;
 	}
 
+	/* --- Enhanced Real-UI Mockup Styles --- */
+	.mock-patient-chips {
+		display: flex;
+		gap: 0.45rem;
+		flex-wrap: wrap;
+	}
+	.p-chip {
+		background: #f1f5f9;
+		color: #334155;
+		font-size: 0.72rem;
+		padding: 0.25rem 0.55rem;
+		border-radius: 6px;
+	}
+	.mock-alergias-box {
+		background: #fef2f2;
+		border: 1px solid #fecaca;
+		color: #b91c1c;
+		font-size: 0.78rem;
+		padding: 0.45rem 0.65rem;
+		border-radius: 8px;
+	}
+	.mock-antecedentes-box {
+		background: #f8fafc;
+		border: 1px solid #e2e8f0;
+		border-radius: 8px;
+		padding: 0.6rem 0.7rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+	}
+	.mock-section-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		font-size: 0.75rem;
+		font-weight: 700;
+		color: #475569;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+	.blood-badge {
+		background: #fee2e2;
+		color: #b91c1c;
+		font-size: 0.68rem;
+		font-weight: 700;
+		padding: 0.1rem 0.45rem;
+		border-radius: 100px;
+	}
+	.mock-chip-row {
+		display: flex;
+		gap: 0.35rem;
+		flex-wrap: wrap;
+	}
+	.ant-chip {
+		background: #e0f2fe;
+		color: #0369a1;
+		font-size: 0.7rem;
+		font-weight: 600;
+		padding: 0.15rem 0.5rem;
+		border-radius: 100px;
+	}
+	.ant-med {
+		font-size: 0.72rem;
+		color: #475569;
+	}
+	.vital-card--imc {
+		background: #fffbeb;
+		border-color: #fde68a;
+	}
+	.vital-card--imc .vital-unit {
+		color: #b45309;
+		font-weight: 600;
+	}
+	.mock-hist-mini {
+		border-top: 1px solid #f1f5f9;
+		padding-top: 0.75rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+	.mock-hist-mini h4 {
+		font-size: 0.75rem;
+		color: #475569;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+	.mini-row {
+		display: flex;
+		justify-content: space-between;
+		font-size: 0.76rem;
+		font-weight: 600;
+		color: #0f172a;
+	}
+	.mini-rel {
+		color: #0369a1;
+		font-size: 0.68rem;
+	}
+	.mini-desc {
+		font-size: 0.72rem;
+		color: #64748b;
+	}
+	.mini-link {
+		font-size: 0.74rem;
+		font-weight: 600;
+		color: #0d9488;
+		margin-top: 0.2rem;
+	}
+	.mock-sala-tabs {
+		display: flex;
+		gap: 0.25rem;
+		flex-wrap: wrap;
+	}
+	.sala-tab {
+		border: none;
+		background: transparent;
+		color: #64748b;
+		font-size: 0.82rem;
+		font-weight: 600;
+		padding: 0.45rem 0.8rem;
+		border-radius: 8px;
+		cursor: pointer;
+		transition:
+			background 0.2s,
+			color 0.2s;
+	}
+	.sala-tab:hover {
+		background: #f1f5f9;
+		color: #0f172a;
+	}
+	.sala-tab.active {
+		background: #ccfbf1;
+		color: #0f766e;
+	}
+	.soap-label {
+		font-size: 0.8rem;
+		font-weight: 600;
+		color: #475569;
+	}
+	.soap-label-row {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+	.cal-check {
+		font-size: 0.72rem;
+		color: #64748b;
+	}
+	.mock-soap-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 0.85rem;
+		flex: 1;
+	}
+	.mock-vitales-form {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 0.75rem;
+		flex: 1;
+		align-content: start;
+	}
+	.vital-input-card {
+		background: #f8fafc;
+		border: 1px solid #cbd5e1;
+		border-radius: 8px;
+		padding: 0.65rem 0.85rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+	.vital-input-card span {
+		font-size: 0.72rem;
+		color: #64748b;
+	}
+	.vital-input-card strong {
+		font-size: 1rem;
+		color: #0f172a;
+	}
+	.imc-live-pill {
+		grid-column: 1 / -1;
+		background: #fffbeb;
+		border: 1px solid #fde68a;
+		color: #92400e;
+		font-size: 0.82rem;
+		padding: 0.5rem 0.85rem;
+		border-radius: 8px;
+		width: fit-content;
+	}
+	.mock-archivos-list {
+		display: flex;
+		flex-direction: column;
+		gap: 0.65rem;
+		flex: 1;
+	}
+	.archivo-card {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.75rem;
+		border: 1px solid #e2e8f0;
+		border-radius: 8px;
+		background: #f8fafc;
+	}
+	.archivo-card strong {
+		display: block;
+		font-size: 0.85rem;
+		color: #0f172a;
+	}
+	.archivo-card small {
+		font-size: 0.74rem;
+		color: #64748b;
+	}
+	.archivo-badge {
+		font-size: 0.68rem;
+		font-weight: 800;
+		padding: 0.35rem 0.5rem;
+		border-radius: 6px;
+		color: #fff;
+	}
+	.archivo-badge.pdf {
+		background: #dc2626;
+	}
+	.archivo-badge.img {
+		background: #0d9488;
+	}
+	.agenda-btn-today {
+		width: auto;
+		padding: 0 0.65rem;
+		font-size: 0.75rem;
+	}
+	.agenda-legend-row {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+	}
+	.leg-dot {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		font-size: 0.74rem;
+		color: #475569;
+		font-weight: 500;
+	}
+	.leg-dot i {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		display: inline-block;
+	}
+	.agenda-booking-bar {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		flex-wrap: wrap;
+		background: #f0fdfa;
+		border: 1px solid #ccfbf1;
+		border-radius: 8px;
+		padding: 0.45rem 0.75rem;
+		margin-bottom: 1rem;
+		font-size: 0.76rem;
+		color: #0f766e;
+	}
+	.agenda-booking-bar code {
+		font-family: monospace;
+		font-weight: 600;
+		color: #0d9488;
+	}
+	.rx-template-bar {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		flex-wrap: wrap;
+		margin-bottom: 1rem;
+	}
+	.rx-tpl-label {
+		font-size: 0.78rem;
+		font-weight: 700;
+		color: #475569;
+	}
+	.rx-tpl-pill {
+		border: 1px solid #cbd5e1;
+		background: #ffffff;
+		color: #334155;
+		font-size: 0.75rem;
+		font-weight: 600;
+		padding: 0.28rem 0.75rem;
+		border-radius: 100px;
+		cursor: pointer;
+	}
+	.rx-tpl-pill.active {
+		background: #0d9488;
+		border-color: #0d9488;
+		color: #ffffff;
+	}
+	.rx-tpl-more {
+		font-size: 0.72rem;
+		color: #64748b;
+		margin-left: 0.25rem;
+	}
+	.rx-hd-moderna {
+		background: #0d9488;
+		color: #ffffff;
+		margin: -2rem -2rem 1rem;
+		padding: 1.25rem 2rem;
+		border-radius: 8px 8px 0 0;
+	}
+	.rx-hd-moderna h4,
+	.rx-hd-moderna span {
+		color: #ffffff !important;
+	}
+	.rx-hd-moderna .rx-logo-tile {
+		background: #ffffff;
+		padding: 4px;
+		border-radius: 8px;
+		display: flex;
+	}
+	.rx-hd-clasica {
+		border-bottom: 2px solid #0d9488;
+		padding-bottom: 0.85rem;
+		margin-bottom: 1rem;
+	}
+	.rx-hd-minimalista {
+		border-bottom: 1px solid #e2e8f0;
+		padding-bottom: 0.75rem;
+		margin-bottom: 1rem;
+	}
+	.rx-meta-moderna {
+		background: #f8fafc;
+		border: 1px solid #e2e8f0;
+		border-radius: 8px;
+		padding: 0.65rem 0.85rem;
+		margin-bottom: 0.75rem;
+	}
+	.rx-meta-clasica,
+	.rx-meta-minimalista {
+		border-bottom: 1px dashed #cbd5e1;
+		padding-bottom: 0.65rem;
+		margin-bottom: 0.75rem;
+	}
+	.rx-meds-moderna {
+		list-style: none;
+		padding-left: 0;
+		gap: 0.65rem;
+	}
+	.rx-meds-moderna li {
+		background: #f8fafc;
+		border-left: 3px solid #0d9488;
+		border-radius: 6px;
+		padding: 0.55rem 0.85rem;
+	}
+	.rx-footer-dual {
+		justify-content: space-between;
+		align-items: flex-end;
+		gap: 1rem;
+	}
+	.sig-script {
+		font-style: italic;
+		font-family: Georgia, serif;
+		font-size: 1.05rem;
+		color: #1e293b;
+		margin-bottom: 0.25rem;
+	}
+	.rx-spec-chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		margin-bottom: 1rem;
+	}
+	.rx-spec-chips span {
+		background: #e2e8f0;
+		color: #334155;
+		font-size: 0.7rem;
+		font-weight: 600;
+		padding: 0.2rem 0.5rem;
+		border-radius: 6px;
+	}
+	.lista-group {
+		margin-top: 1rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.55rem;
+	}
+	.lista-group-title {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		font-size: 0.78rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		color: #475569;
+	}
+	.group-dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+	}
+	.dot-live {
+		background: #0d9488;
+	}
+	.dot-wait {
+		background: #94a3b8;
+	}
+	.queue-card {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1rem;
+		flex-wrap: wrap;
+		background: #ffffff;
+		border: 1px solid #e2e8f0;
+		border-radius: 10px;
+		padding: 0.85rem 1rem;
+	}
+	.queue-card--live {
+		background: #f0fdfa;
+		border-color: #99f6e4;
+	}
+	.queue-main {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.6rem;
+	}
+	.drag-grip {
+		color: #94a3b8;
+		font-size: 1rem;
+		line-height: 1.2;
+		user-select: none;
+	}
+	.queue-main strong {
+		display: block;
+		color: #0f172a;
+		font-size: 0.92rem;
+	}
+	.q-sub {
+		display: block;
+		font-size: 0.76rem;
+		color: #64748b;
+		margin-top: 0.1rem;
+	}
+	.q-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin-top: 0.4rem;
+		align-items: center;
+	}
+	.q-vitals {
+		background: #ecfdf5;
+		border: 1px solid #a7f3d0;
+		color: #047857;
+		font-size: 0.7rem;
+		font-weight: 600;
+		padding: 0.18rem 0.5rem;
+		border-radius: 100px;
+	}
+	.queue-actions {
+		display: flex;
+		gap: 0.45rem;
+		flex-wrap: wrap;
+	}
+	.vital-btn {
+		background: #f8fafc;
+		border-color: #cbd5e1;
+		color: #334155;
+	}
+	.vital-btn:hover {
+		border-color: #0d9488;
+		color: #0d9488;
+	}
+
 	/* ===== RESPONSIVE ===== */
 	@media (max-width: 900px) {
 		.features-grid {
@@ -2621,6 +3021,10 @@
 		}
 		.mock-sidebar {
 			width: 100%;
+		}
+		.mock-soap-grid,
+		.mock-vitales-form {
+			grid-template-columns: 1fr;
 		}
 		.receta-preview-container {
 			flex-direction: column;
