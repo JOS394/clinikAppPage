@@ -5,6 +5,7 @@
 	let count = $state(0);
 	let countEl = $state<HTMLElement | null>(null);
 	let activeTab = $state('expediente');
+	let billingPeriod = $state<'mensual' | 'anual'>('mensual');
 
 	function onScroll() {
 		scrolled = window.scrollY > 20;
@@ -164,7 +165,13 @@
 			<a href="#features" onclick={() => (menuOpen = false)}>Características</a>
 			<a href="#how" onclick={() => (menuOpen = false)}>Cómo funciona</a>
 			<a href="#pricing" onclick={() => (menuOpen = false)}>Precios</a>
-			<a href="https://clinikapp.app" target="_blank" rel="noopener noreferrer" class="nav-cta"
+			<a
+				href="https://panel.clinikapp.app/login"
+				target="_blank"
+				rel="noopener noreferrer"
+				onclick={() => (menuOpen = false)}>Iniciar sesión</a
+			>
+			<a href="https://panel.clinikapp.app" target="_blank" rel="noopener noreferrer" class="nav-cta"
 				>Comenzar gratis</a
 			>
 		</div>
@@ -199,7 +206,7 @@
 		</p>
 		<div class="hero-actions reveal-target" use:reveal style="--delay:0.55s">
 			<a
-				href="https://clinikapp.app"
+				href="https://panel.clinikapp.app"
 				target="_blank"
 				rel="noopener noreferrer"
 				class="btn btn-primary">Comenzar prueba gratis</a
@@ -248,10 +255,10 @@
 						/></svg
 					>
 				</div>
-				<h3>Expedientes digitales</h3>
+				<h3>Expedientes por especialidad</h3>
 				<p>
-					Pacientes con historial clínico completo, notas SOAP, alergias, parámetría y documentos
-					adjuntos. Acceso inmediato a toda la información.
+					Historial clínico ágil con antecedentes, alergias, notas SOAP, signos vitales con IMC
+					automático, archivos adjuntos y resumen clínico imprimible en PDF.
 				</p>
 			</div>
 			<div class="feature-card reveal-target" use:reveal style="--delay:0.1s">
@@ -269,10 +276,10 @@
 						/><path d="M9 12h6" /><path d="M12 9v6" /></svg
 					>
 				</div>
-				<h3>Recetas médicas</h3>
+				<h3>Recetas personalizables</h3>
 				<p>
-					Genera recetas personalizadas con la identidad de tu consultorio. Imprimelas o compártelas
-					por WhatsApp con tus pacientes en segundos.
+					6 plantillas y editor modular con tu logo, firma y sello. Imprime en Carta, Media Carta,
+					A4 o A5 (1 o 2 por hoja) o envíalas por WhatsApp en segundos.
 				</p>
 			</div>
 			<div class="feature-card reveal-target" use:reveal style="--delay:0.2s">
@@ -293,10 +300,10 @@
 						/><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg
 					>
 				</div>
-				<h3>Citas y agenda</h3>
+				<h3>Citas y agenda pública</h3>
 				<p>
-					Calendario interactivo con vista mensual, semanal y diaria. Arrastra y suelta para
-					reprogramar. Colores por estado: programada, confirmada, completada.
+					Calendario mensual, semanal y diario con colores por estado y reprogramación rápida.
+					Comparte tu enlace público para que tus pacientes agenden en línea.
 				</p>
 			</div>
 			<div class="feature-card reveal-target" use:reveal style="--delay:0s">
@@ -316,10 +323,10 @@
 						/></svg
 					>
 				</div>
-				<h3>Lista de espera</h3>
+				<h3>Lista de espera y triaje</h3>
 				<p>
-					Gestiona tu cola de pacientes en tiempo real con drag-and-drop, etiquetas por urgencia, y
-					tiempo de espera calculado automáticamente.
+					Cola de pacientes en tiempo real con drag-and-drop, etiquetas de urgencia y captura de
+					signos vitales previos que se vinculan directo a la consulta.
 				</p>
 			</div>
 			<div class="feature-card reveal-target" use:reveal style="--delay:0.1s">
@@ -337,7 +344,7 @@
 				<h3>Analíticas y reportes</h3>
 				<p>
 					Visualiza el desempeño de tu consultorio con gráficas de consultas, ingresos, recetas y
-					citas. Genera reportes detallados por período.
+					citas. Exporta reportes detallados por período.
 				</p>
 			</div>
 			<div class="feature-card reveal-target" use:reveal style="--delay:0.2s">
@@ -357,10 +364,10 @@
 						/><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg
 					>
 				</div>
-				<h3>Equipo y accesos</h3>
+				<h3>Equipo y multi-sede</h3>
 				<p>
-					Invita a tus asistentes con diferentes permisos. Cada miembro del equipo accede solo a lo
-					que necesita para su rol.
+					Invita a tu asistente con permisos por módulo. Con Doctor Pro gestiona hasta 3 sedes
+					independientes con un solo inicio de sesión.
 				</p>
 			</div>
 		</div>
@@ -441,7 +448,7 @@
 					<span class="dot yellow"></span>
 					<span class="dot green"></span>
 				</div>
-				<div class="mockup-address">app.clinikapp.com/dashboard</div>
+				<div class="mockup-address">panel.clinikapp.app/consultas</div>
 			</div>
 			
 			<div class="mockup-content">
@@ -510,6 +517,10 @@
 									<span class="vs-label">Peso</span>
 									<span class="vs-value">78.4 kg</span>
 								</div>
+								<div class="vs-item">
+									<span class="vs-label">IMC</span>
+									<span class="vs-value">25.6 · Calc.</span>
+								</div>
 							</div>
 							<div class="mock-soap-fields">
 								<div class="soap-field">
@@ -521,10 +532,10 @@
 									<div class="soap-editor soap-editor--tall">Abdomen blando, depresible, doloroso a la palpación en fosa ilíaca derecha. Signo de McBurney positivo. Ruidos hidroaéreos normales.</div>
 								</div>
 								<div class="soap-field">
-									<label>Diagnóstico (CIE-10)</label>
+									<label>Diagnóstico</label>
 									<div class="diagnostico-selector">
 										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-										<span class="badge badge-cie">K35.8 - Apendicitis aguda, otra y la no especificada</span>
+										<span class="badge badge-cie">Sospecha de apendicitis aguda</span>
 										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
 									</div>
 								</div>
@@ -757,7 +768,7 @@
 										<td>
 											<div class="t-pat-info">
 												<span class="t-name">Alejandro Mendoza</span>
-												<span class="t-meta">CIE-10: K35.8</span>
+												<span class="t-meta">PA 120/80 · 36.5 °C</span>
 											</div>
 										</td>
 										<td>08:52 AM</td>
@@ -868,220 +879,151 @@
 	<div class="section-inner">
 		<h2 class="section-title reveal-target" use:reveal>Precios simples, sin sorpresas</h2>
 		<p class="section-sub reveal-target" use:reveal style="--delay:0.15s">
-			Prueba gratis por 14 días sin necesidad de tarjeta de crédito.
+			Prueba gratis por 14 días sin tarjeta de crédito. Paga mensual o anual (2 meses gratis).
 		</p>
+
+		<div class="billing-toggle reveal-target" use:reveal style="--delay:0.2s" role="group" aria-label="Periodicidad de pago">
+			<button
+				type="button"
+				class="billing-toggle-btn"
+				class:active={billingPeriod === 'mensual'}
+				onclick={() => (billingPeriod = 'mensual')}
+			>
+				Mensual
+			</button>
+			<button
+				type="button"
+				class="billing-toggle-btn"
+				class:active={billingPeriod === 'anual'}
+				onclick={() => (billingPeriod = 'anual')}
+			>
+				Anual <span class="billing-save-pill">2 meses gratis</span>
+			</button>
+		</div>
+
 		<div class="pricing-grid">
 			<div class="pricing-card reveal-target" use:reveal style="--delay:0s">
 				<div class="pricing-name">Prueba gratis</div>
-				<div class="pricing-price">$0<span>/mes</span></div>
-				<p class="pricing-desc">Todo lo que necesitas para probar la plataforma.</p>
+				<div class="pricing-price">$0<span>/14 días</span></div>
+				<p class="pricing-desc">Todo lo que necesitas para probar la plataforma en tu consultorio.</p>
 				<ul class="pricing-features">
 					<li>
-						<svg
-							width="18"
-							height="18"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="#059669"
-							stroke-width="2.5"
-							stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg
-						>14 días de acceso completo
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg>
+						14 días de acceso completo
 					</li>
 					<li>
-						<svg
-							width="18"
-							height="18"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="#059669"
-							stroke-width="2.5"
-							stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg
-						>Todas las funcionalidades
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg>
+						Todas las funciones clínicas
 					</li>
 					<li>
-						<svg
-							width="18"
-							height="18"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="#059669"
-							stroke-width="2.5"
-							stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg
-						>Sin tarjeta de crédito
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg>
+						Configuración guiada en minutos
+					</li>
+					<li>
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg>
+						Sin tarjeta de crédito
 					</li>
 				</ul>
 				<a
-					href="https://clinikapp.app"
+					href="https://panel.clinikapp.app"
 					target="_blank"
 					rel="noopener noreferrer"
 					class="btn btn-outline"
 					style="width:100%;justify-content:center">Comenzar prueba</a
 				>
 			</div>
+
 			<div class="pricing-card featured reveal-target" use:reveal style="--delay:0.2s">
 				<div class="pricing-popular">Más popular</div>
-				<div class="pricing-name">Plan Pro</div>
-				<div class="pricing-price">$9.99<span>/mes</span></div>
-				<p class="pricing-desc">
-					Para doctores que quieren llevar su consultorio al siguiente nivel.
-				</p>
+				<div class="pricing-name">Individual</div>
+				<div class="pricing-price">
+					{billingPeriod === 'anual' ? '$99.90' : '$9.99'}<span>{billingPeriod === 'anual' ? '/año' : '/mes'}</span>
+				</div>
+				{#if billingPeriod === 'anual'}
+					<p class="pricing-saving">Equivale a $8.33/mes · Ahorras $19.98 al año</p>
+				{/if}
+				<p class="pricing-desc">Un consultorio completo para tu práctica médica diaria.</p>
 				<ul class="pricing-features">
 					<li>
-						<svg
-							width="18"
-							height="18"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="#059669"
-							stroke-width="2.5"
-							stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg
-						>Acceso ilimitado
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg>
+						1 consultorio y 1 asistente incluidos
 					</li>
 					<li>
-						<svg
-							width="18"
-							height="18"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="#059669"
-							stroke-width="2.5"
-							stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg
-						>Pacientes ilimitados
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg>
+						Pacientes, consultas SOAP y recetas ilimitadas
 					</li>
 					<li>
-						<svg
-							width="18"
-							height="18"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="#059669"
-							stroke-width="2.5"
-							stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg
-						>Recetas personalizadas
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg>
+						Expediente por especialidad, signos vitales e IMC
 					</li>
 					<li>
-						<svg
-							width="18"
-							height="18"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="#059669"
-							stroke-width="2.5"
-							stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg
-						>Analíticas y reportes
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg>
+						6 plantillas de receta + WhatsApp y PDF
 					</li>
 					<li>
-						<svg
-							width="18"
-							height="18"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="#059669"
-							stroke-width="2.5"
-							stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg
-						>Equipo (doctor + asistentes)
-					</li>
-					<li>
-						<svg
-							width="18"
-							height="18"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="#059669"
-							stroke-width="2.5"
-							stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg
-						>Soporte prioritario
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg>
+						Citas, lista de espera con triaje y reportes
 					</li>
 				</ul>
 				<a
-					href="https://clinikapp.app"
+					href="https://panel.clinikapp.app"
 					target="_blank"
 					rel="noopener noreferrer"
 					class="btn btn-primary"
-					style="width:100%;justify-content:center">Activar Plan Pro</a
+					style="width:100%;justify-content:center">Elegir Individual</a
 				>
 			</div>
+
 			<div class="pricing-card reveal-target" use:reveal style="--delay:0.4s">
-				<div class="pricing-name">Plan Anual</div>
-				<div class="pricing-price">$100<span>/año</span></div>
-				<p class="pricing-desc">El plan más rentable para consultorios estables a largo plazo.</p>
+				<div class="pricing-name">Doctor Pro</div>
+				<div class="pricing-price">
+					{billingPeriod === 'anual' ? '$149.90' : '$14.99'}<span>{billingPeriod === 'anual' ? '/año' : '/mes'}</span>
+				</div>
+				{#if billingPeriod === 'anual'}
+					<p class="pricing-saving">Equivale a $12.49/mes · Ahorras $29.98 al año</p>
+				{/if}
+				<p class="pricing-desc">Atiende en hasta 3 sedes con un solo acceso.</p>
 				<ul class="pricing-features">
 					<li>
-						<svg
-							width="18"
-							height="18"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="#059669"
-							stroke-width="2.5"
-							stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg
-						>Acceso ilimitado
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg>
+						Hasta 3 consultorios (sedes) con un solo login
 					</li>
 					<li>
-						<svg
-							width="18"
-							height="18"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="#059669"
-							stroke-width="2.5"
-							stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg
-						>Ahorra casi $20 al año
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg>
+						1 asistente independiente por sede
 					</li>
 					<li>
-						<svg
-							width="18"
-							height="18"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="#059669"
-							stroke-width="2.5"
-							stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg
-						>Recetas personalizadas
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg>
+						Caja, citas, horarios y receta separados por sede
 					</li>
 					<li>
-						<svg
-							width="18"
-							height="18"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="#059669"
-							stroke-width="2.5"
-							stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg
-						>Analíticas y reportes
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg>
+						Cambio rápido de sede sin cerrar sesión
 					</li>
 					<li>
-						<svg
-							width="18"
-							height="18"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="#059669"
-							stroke-width="2.5"
-							stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg
-						>Equipo (doctor + asistentes)
-					</li>
-					<li>
-						<svg
-							width="18"
-							height="18"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="#059669"
-							stroke-width="2.5"
-							stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg
-						>Soporte prioritario
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg>
+						Todas las funciones del plan Individual
 					</li>
 				</ul>
 				<a
-					href="https://wa.me/50377310932?text=Hola,%20me%20interesa%20activar%20el%20Plan%20Anual%20de%20ClinikApp"
+					href="https://panel.clinikapp.app"
 					target="_blank"
 					rel="noopener noreferrer"
 					class="btn btn-outline"
-					style="width:100%;justify-content:center">Contactar</a
+					style="width:100%;justify-content:center">Elegir Doctor Pro</a
 				>
 			</div>
 		</div>
+
+		<p class="pricing-roadmap reveal-target" use:reveal style="--delay:0.45s">
+			¿Tienes una clínica o red médica con varios doctores? Próximamente planes
+			<strong>Clínica</strong> (desde $34.99/mes).
+			<a
+				href="https://wa.me/50377310932?text=Hola,%20me%20interesa%20un%20plan%20para%20Cl%C3%ADnica%20o%20Red%20M%C3%A9dica%20en%20ClinikApp"
+				target="_blank"
+				rel="noopener noreferrer">Escríbenos por WhatsApp →</a
+			>
+		</p>
 	</div>
 </section>
 
@@ -1095,7 +1037,7 @@
 				Salvador.
 			</p>
 			<a
-				href="https://clinikapp.app"
+				href="https://panel.clinikapp.app"
 				target="_blank"
 				rel="noopener noreferrer"
 				class="btn btn-primary btn-lg">Comenzar gratis — 14 días de prueba</a
@@ -1147,6 +1089,9 @@
 				<h4>Producto</h4>
 				<a href="#features">Características</a>
 				<a href="#pricing">Precios</a>
+				<a href="https://panel.clinikapp.app/login" target="_blank" rel="noopener noreferrer"
+					>Iniciar sesión</a
+				>
 			</div>
 			<div class="footer-col">
 				<h4>Contacto</h4>
@@ -1159,7 +1104,7 @@
 		</div>
 	</div>
 	<div class="footer-bottom">
-		<p>&copy; 2025 ClinikApp. Todos los derechos reservados.</p>
+		<p>&copy; 2026 ClinikApp. Todos los derechos reservados.</p>
 	</div>
 </footer>
 
@@ -1520,6 +1465,67 @@
 	}
 
 	/* ===== PRICING ===== */
+	.billing-toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		background: #f1f5f9;
+		padding: 0.3rem;
+		border-radius: 100px;
+		margin: 0 auto 2.25rem;
+		position: relative;
+		left: 50%;
+		transform: translateX(-50%);
+	}
+	.billing-toggle-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		border: none;
+		background: transparent;
+		color: #475569;
+		font-size: 0.9rem;
+		font-weight: 600;
+		padding: 0.55rem 1.15rem;
+		border-radius: 100px;
+		cursor: pointer;
+		transition:
+			background 0.2s ease,
+			color 0.2s ease,
+			box-shadow 0.2s ease;
+	}
+	.billing-toggle-btn.active {
+		background: #ffffff;
+		color: #0f172a;
+		box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+	}
+	.billing-save-pill {
+		background: #ccfbf1;
+		color: #0f766e;
+		font-size: 0.72rem;
+		font-weight: 700;
+		padding: 0.15rem 0.55rem;
+		border-radius: 100px;
+	}
+	.pricing-saving {
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: #0f766e;
+		margin: -0.4rem 0 0.75rem;
+	}
+	.pricing-roadmap {
+		text-align: center;
+		margin-top: 2.25rem;
+		font-size: 0.92rem;
+		color: #475569;
+	}
+	.pricing-roadmap a {
+		color: #0d9488;
+		font-weight: 600;
+		margin-left: 0.35rem;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
 	.pricing-grid {
 		display: flex;
 		gap: 2rem;
