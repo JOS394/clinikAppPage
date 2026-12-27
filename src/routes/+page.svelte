@@ -312,7 +312,8 @@
 				<h3>Citas y agenda pública</h3>
 				<p>
 					Calendario mensual, semanal y diario con colores por estado y reprogramación rápida.
-					Comparte tu enlace público para que tus pacientes agenden en línea.
+					Comparte tu enlace privado <code>portal.clinikapp.app/k7m9p2x4q1</code> (potenciado por
+					<strong>encuentraDoc</strong>) para que tus pacientes agenden en línea sin competencia.
 				</p>
 			</div>
 			<div class="feature-card reveal-target" use:reveal style="--delay:0s">
@@ -627,8 +628,8 @@
 							</div>
 						</div>
 						<div class="agenda-booking-bar">
-							<span>🔗 Enlace público de citas:</span>
-							<code>panel.clinikapp.app/agendar/clinica-central</code>
+							<span>🔗 Enlace privado de citas (potenciado por encuentraDoc):</span>
+							<code>portal.clinikapp.app/k7m9p2x4q1</code>
 						</div>
 						<div class="calendar-grid">
 							<div class="calendar-grid-inner">
@@ -1075,6 +1076,61 @@
 			</div>
 		</div>
 
+		<div class="addon-card reveal-target" use:reveal style="--delay:0.42s">
+			<div class="addon-main">
+				<span class="addon-badge">Add-on oficial · Sincronizado en tiempo real</span>
+				<div class="addon-header-row">
+					<div>
+						<h3 class="addon-title">encuentraDoc — Tu agenda privada para redes y anuncios</h3>
+						<p class="addon-subtitle">
+							Convierte tráfico de Instagram, TikTok, WhatsApp y Meta Ads en citas confirmadas dentro de tu agenda clínica.
+						</p>
+					</div>
+					<div class="addon-price-box">
+						<div class="addon-price">+$5.00<span>/mes</span></div>
+						<div class="addon-trial">15 días gratis al activarlo desde tu panel</div>
+						<div class="addon-sedes-note">1 add-on cubre hasta tus 3 sedes en Doctor Pro</div>
+					</div>
+				</div>
+				<ul class="addon-bullets">
+					<li>
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg>
+						<span>Enlace privado sin competencia (<code>portal.clinikapp.app/k7m9p2x4q1</code>) para Instagram, WhatsApp y Ads</span>
+					</li>
+					<li>
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg>
+						<span>Atribución UTM por campaña para saber qué red social o anuncio llena tu consulta</span>
+					</li>
+					<li>
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg>
+						<span>Correos automáticos de confirmación con archivo <code>.ics</code> para el calendario del paciente</span>
+					</li>
+					<li>
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12" /></svg>
+						<span>Cero dobles reservas con tu agenda clínica: horarios, bloqueos y citas en vivo</span>
+					</li>
+				</ul>
+				<div class="addon-actions">
+					<a
+						href="https://panel.clinikapp.app"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="btn btn-primary"
+					>
+						Activar con ClinikApp
+					</a>
+					<a
+						href="https://portal.clinikapp.app"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="btn btn-outline"
+					>
+						Conocer encuentraDoc
+					</a>
+				</div>
+			</div>
+		</div>
+
 		<p class="pricing-roadmap reveal-target" use:reveal style="--delay:0.45s">
 			¿Tienes una clínica o red médica con varios doctores? Próximamente planes
 			<strong>Clínica</strong> (desde $34.99/mes).
@@ -1475,6 +1531,16 @@
 		color: #64748b;
 		line-height: 1.65;
 	}
+	.feature-card code {
+		background: #f0fdfa;
+		color: #0f766e;
+		padding: 0.1rem 0.35rem;
+		border-radius: 5px;
+		font-family: monospace;
+		font-size: 0.8rem;
+		font-weight: 600;
+		word-break: break-all;
+	}
 
 	/* ===== STEPS ===== */
 	.steps {
@@ -1585,6 +1651,122 @@
 		margin-left: 0.35rem;
 		text-decoration: underline;
 		text-underline-offset: 3px;
+	}
+	/* ===== ADD-ON OFICIAL CARD ===== */
+	.addon-card {
+		max-width: 1084px;
+		margin: 2.5rem auto 0;
+		background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 55%);
+		border: 2px solid #0d9488;
+		border-radius: 16px;
+		padding: 2rem;
+		box-shadow: 0 12px 32px rgba(13, 148, 136, 0.1);
+		transition:
+			transform 0.3s ease,
+			box-shadow 0.3s ease;
+	}
+	.addon-card:hover {
+		transform: translateY(-3px);
+		box-shadow: 0 18px 40px rgba(13, 148, 136, 0.16);
+	}
+	.addon-main {
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+	}
+	.addon-badge {
+		display: inline-flex;
+		align-items: center;
+		width: fit-content;
+		background: #ccfbf1;
+		color: #0f766e;
+		border: 1px solid #99f6e4;
+		padding: 0.3rem 0.85rem;
+		border-radius: 100px;
+		font-size: 0.8rem;
+		font-weight: 700;
+	}
+	.addon-header-row {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 2rem;
+	}
+	.addon-title {
+		font-size: 1.35rem;
+		font-weight: 800;
+		color: #0f172a;
+		margin-bottom: 0.4rem;
+		letter-spacing: -0.01em;
+	}
+	.addon-subtitle {
+		font-size: 0.95rem;
+		color: #475569;
+		line-height: 1.6;
+		max-width: 600px;
+	}
+	.addon-price-box {
+		text-align: right;
+		flex-shrink: 0;
+		background: #ffffff;
+		border: 1px solid #ccfbf1;
+		border-radius: 12px;
+		padding: 0.9rem 1.2rem;
+	}
+	.addon-price {
+		font-size: 2rem;
+		font-weight: 800;
+		color: #0d9488;
+		line-height: 1.1;
+	}
+	.addon-price span {
+		font-size: 0.95rem;
+		font-weight: 600;
+		color: #64748b;
+	}
+	.addon-trial {
+		font-size: 0.82rem;
+		font-weight: 700;
+		color: #0f766e;
+		margin-top: 0.3rem;
+	}
+	.addon-sedes-note {
+		font-size: 0.76rem;
+		color: #64748b;
+		margin-top: 0.15rem;
+	}
+	.addon-bullets {
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 0.75rem 1.5rem;
+	}
+	.addon-bullets li {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.55rem;
+		font-size: 0.9rem;
+		color: #334155;
+		line-height: 1.5;
+	}
+	.addon-bullets li svg {
+		flex-shrink: 0;
+		margin-top: 2px;
+	}
+	.addon-bullets code {
+		background: #f1f5f9;
+		color: #0f766e;
+		padding: 0.08rem 0.35rem;
+		border-radius: 4px;
+		font-family: monospace;
+		font-size: 0.82rem;
+		font-weight: 600;
+	}
+	.addon-actions {
+		display: flex;
+		gap: 0.9rem;
+		flex-wrap: wrap;
+		padding-top: 0.25rem;
 	}
 	.pricing-grid {
 		display: flex;
@@ -3066,6 +3248,27 @@
 		.pricing-card {
 			width: 100%;
 			max-width: 400px;
+		}
+		.addon-card {
+			padding: 1.5rem;
+		}
+		.addon-header-row {
+			flex-direction: column;
+			gap: 1rem;
+		}
+		.addon-price-box {
+			width: 100%;
+			text-align: left;
+		}
+		.addon-bullets {
+			grid-template-columns: 1fr;
+		}
+		.addon-actions {
+			flex-direction: column;
+		}
+		.addon-actions .btn {
+			justify-content: center;
+			width: 100%;
 		}
 		.hero-inner h1 {
 			font-size: 2rem;
